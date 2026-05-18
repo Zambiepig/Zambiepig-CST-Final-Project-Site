@@ -1,0 +1,189 @@
+<!-- Devon Smith Jr. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MOC GYM — Experience</title>
+  <link rel="stylesheet" href="Styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+</head>
+<body class="experience-page">
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">MOC<span>GYM</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">About Us</a></li>
+      <li><a href="Members.html">Membership</a></li>
+      <li><a href="Experience.html" class="active">Experience</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.location='membership.html'">Join Now</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header experience-header">
+    <div class="page-header-content">
+      <h1>The MOC<br>Experience</h1>
+    </div>
+  </div>
+
+ <!-- GOAL TRACKER -->
+  <section class="tracker-section">
+    <div class="container">
+      <h2 class="section-title light">Goal Progress Tracker</h2>
+      <p class="section-sub light">Track your monthly fitness milestones. Update your progress below.</p>
+
+      <div class="tracker-grid">
+        <div class="tracker-card">
+          <div class="tracker-header">
+            <div>
+              <h4>Workouts This Month</h4>
+              <p class="tracker-goal-label">Goal: <span id="workoutGoalDisplay">20</span> sessions</p>
+            </div>
+          </div>
+          <div class="tracker-controls">
+            <input type="range" id="workoutProgress" min="0" max="30" value="0" class="tracker-slider"/>
+            <span class="tracker-value"><span id="workoutVal">0</span> / <span id="workoutMax">20</span></span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="workoutBar"><span class="progress-label" id="workoutPct">0%</span></div>
+          </div>
+          <div class="tracker-goal-input">
+            <label>Set Goal: <input type="number" id="workoutGoal" value="20" min="1" max="30" class="goal-input"/></label>
+            <button class="btn-small" onclick="updateGoal('workout')">Set</button>
+          </div>
+        </div>
+
+        <div class="tracker-card">
+          <div class="tracker-header">
+            <div>
+              <h4>Miles Run</h4>
+              <p class="tracker-goal-label">Goal: <span id="runGoalDisplay">35</span> mi</p>
+            </div>
+          </div>
+          <div class="tracker-controls">
+            <input type="range" id="runProgress" min="0" max="100" value="0" class="tracker-slider"/>
+            <span class="tracker-value"><span id="runVal">0</span> / <span id="runMax">35</span> mi</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="runBar"><span class="progress-label" id="runPct">0%</span></div>
+          </div>
+          <div class="tracker-goal-input">
+            <label>Set Goal: <input type="number" id="runGoal" value="35" min="1" max="100" class="goal-input"/> mi</label>
+            <button class="btn-small" onclick="updateGoal('run')">Set</button>
+          </div>
+        </div>
+
+        <div class="tracker-card">
+          <div class="tracker-header">
+            <div>
+              <h4>Hydration Streak</h4>
+              <p class="tracker-goal-label">Goal: <span id="hydGoalDisplay">30</span> days</p>
+            </div>
+          </div>
+          <div class="tracker-controls">
+            <input type="range" id="hydProgress" min="0" max="31" value="0" class="tracker-slider"/>
+            <span class="tracker-value"><span id="hydVal">0</span> / <span id="hydMax">30</span> days</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="hydBar"><span class="progress-label" id="hydPct">0%</span></div>
+          </div>
+          <div class="tracker-goal-input">
+            <label>Set Goal: <input type="number" id="hydGoal" value="30" min="1" max="31" class="goal-input"/> days</label>
+            <button class="btn-small" onclick="updateGoal('hyd')">Set</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE CAROUSEL -->
+  <section class="carousel-section">
+    <div class="container">
+      <h2 class="section-title light">Inside MOC</h2>
+      <p class="section-sub light">Take a tour of our world-class facilities.</p>
+    </div>
+    <div class="carousel-wrapper">
+      <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous slide">&#8592;</button>
+      <div class="carousel-track-container">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80" alt="Main Gym Floor"/>
+            <div class="slide-caption"><h3>Main Gym Floor</h3><p>10,000 sq ft of premium equipment</p></div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80" alt="Cardio Zone"/>
+            <div class="slide-caption"><h3>Cardio Zone</h3><p>150+ treadmills, bikes & rowers</p></div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1649789248266-ef1c7f744f6f?q=80" alt="Group Fitness Studio"/>
+            <div class="slide-caption"><h3>Group Fitness Studio</h3><p>Daily classes for all levels</p></div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80" alt="Free Weights Area"/>
+            <div class="slide-caption"><h3>Free Weights Area</h3><p>Olympic platforms & full dumbbell rack</p></div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1672983665896-e02f28d14173?q=80" alt="Recovery Lounge"/>
+            <div class="slide-caption"><h3>Recovery Lounge</h3><p>Stretching, foam rolling & massage chairs</p></div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-btn next" id="carouselNext" aria-label="Next slide">&#8594;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- DOOMSDAY TIMER -->
+  <section class="countdown-section">
+    <div class="container">
+      <h2 class="section-title">Summer Shred</h2>
+      <p class="section-sub">Registration closes soon. Don't miss the biggest fitness deal of the year.</p>
+
+      <div class="countdown-clock" id="countdownClock">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdDays">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdHours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdMinutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdSeconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <p class="countdown-event-label" id="countdownLabel">Until Registration Closes</p>
+      <a href="Members.html" class="btn-primary large">Register Before It's Gone</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">MOC <span>GYM</span></div>
+      <p class="footer-tagline">Forge Your Legend.</p>
+      <nav class="footer-nav">
+        <a href="index.html">About</a>
+        <a href="Members.html">Membership</a>
+        <a href="Experience.html">Experience</a>
+      </nav>
+      <p class="footer-copy">©2016 MOC GYM. All rights reserved. | 964 Dean St, New York, NY</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="Exerience.js"></script>
+</body>
+</html>

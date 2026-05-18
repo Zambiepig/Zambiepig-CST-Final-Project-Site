@@ -1,0 +1,222 @@
+<!-- Devon Smith Jr. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MOC GYM — Membership Registration</title>
+  <link rel="stylesheet" href="Styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+</head>
+<body class="membership-page">
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">MOC<span>GYM</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">About Us</a></li>
+      <li><a href="Members.html" class="active">Membership</a></li>
+      <li><a href="Experience.html">Experience</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.location='membership.html'">Join Now</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <span class="section-label light">Get Started</span>
+      <h1>Join the<br>MOC Family</h1>
+      <p>Please register below and join the MOC team.</p>
+    </div>
+  </div>
+
+  <!-- MEMBERSHIP PLANS OVERVIEW -->
+  <section class="plans-overview">
+    <div class="container">
+      <div class="plans-strip">
+        <div class="plan-pill" data-plan="bronze">
+          <strong>Bronze</strong><span>$29/mo</span>
+          <ul><li>Gym floor access</li><li>Locker room</li><li>2 group classes/mo</li></ul>
+        </div>
+        <div class="plan-pill featured" data-plan="silver">
+          <div class="plan-badge">Most Popular</div>
+          <strong>Silver</strong><span>$59/mo</span>
+          <ul><li>Everything in Basic</li><li>Unlimited classes</li><li>1 PT session/mo</li></ul>
+        </div>
+        <div class="plan-pill" data-plan="gold">
+          <strong>Gold</strong><span>$99/mo</span>
+          <ul><li>Everything in Premium</li><li>4 PT sessions/mo</li><li>Nutrition coaching</li></ul>
+        </div>
+        <div class="plan-pill" data-plan="student">
+          <strong>Student</strong><span>$19/mo</span>
+          <ul><li>Gym floor access</li><li>1 group class/mo</li><li>Valid student ID req.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION FORM -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h2>Registration Form</h2>
+          <p>All fields are required unless marked optional.</p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <!-- Error Sum -->
+          <div class="error-summary" id="errorSummary" role="alert" aria-live="polite"></div>
+
+          <!-- Personal Info -->
+          <fieldset>
+            <legend>Personal Information</legend>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g. Richard Johnson" autocomplete="name"/>
+                <span class="field-error" id="err-fullName"></span>
+              </div>
+              <div class="form-group">
+                <label for="age">Age <span class="req">*</span></label>
+                <input type="number" id="age" name="age" placeholder="16 – 99" min="16" max="99"/>
+                <span class="field-error" id="err-age"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email"/>
+                <span class="field-error" id="err-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel"/>
+                <span class="field-error" id="err-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="gender">Gender <span class="req"></span></label>
+                <select id="gender" name="gender">
+                  <option value="">Select gender…</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="nonbinary">Non-binary</option>
+                  <option value="prefer_not">Prefer not to say</option>
+                </select>
+                <span class="field-error" id="err-gender"></span>
+              </div>
+              <div class="form-group">
+                <label for="emergencyContact">Emergency Contact Phone <span class="req">*</span></label>
+                <input type="tel" id="emergencyContact" name="emergencyContact" placeholder="(555) 000-0000"/>
+                <span class="field-error" id="err-emergencyContact"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Membership -->
+          <fieldset>
+            <legend>Membership Details</legend>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="membershipType">Membership Type <span class="req">*</span></label>
+                <select id="membershipType" name="membershipType">
+                  <option value="">Select a plan…</option>
+                  <option value="basic">Bronze — $29/mo</option>
+                  <option value="premium">Silver — $59/mo</option>
+                  <option value="elite">Gold — $99/mo</option>
+                  <option value="student">Student — $19/mo</option>
+                </select>
+                <span class="field-error" id="err-membershipType"></span>
+              </div>
+              <div class="form-group">
+                <label for="startDate">Preferred Start Date <span class="req"></span></label>
+                <input type="date" id="startDate" name="startDate"/>
+                <span class="field-error" id="err-startDate"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Fitness Goals (select all that apply) <span class="req">*</span></label>
+              <div class="checkbox-grid" id="goalsGroup">
+                <label class="checkbox-item"><input type="checkbox" name="goals" value="weight_loss"> Weight Loss</label>
+                <label class="checkbox-item"><input type="checkbox" name="goals" value="muscle_gain"> Muscle Gain</label>
+                <label class="checkbox-item"><input type="checkbox" name="goals" value="endurance"> Endurance</label>
+                <label class="checkbox-item"><input type="checkbox" name="goals" value="flexibility"> Flexibility</label>
+                <label class="checkbox-item"><input type="checkbox" name="goals" value="stress_relief"> Stress Relief</label>
+                <label class="checkbox-item"><input type="checkbox" name="goals" value="general_health"> General Health</label>
+              </div>
+              <span class="field-error" id="err-goals"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="fitnessGoals">Tell Us More About Your Goals <span class="req">*</span></label>
+              <textarea id="fitnessGoals" name="fitnessGoals" rows="4" placeholder="Describe your fitness journey, current level, and what you hope to achieve at MOC…"></textarea>
+              <span class="field-error" id="err-fitnessGoals"></span>
+            </div>
+          </fieldset>
+
+          <!-- Terms & Conditions -->
+          <fieldset>
+            <legend>Terms &amp; Agreement</legend>
+            <div class="form-group checkbox-single">
+              <label class="checkbox-item">
+                <input type="checkbox" id="terms" name="terms"/>
+                I agree to the MOC GYM membership terms, liability waiver, and cancellation policy. <span class="req">*</span>
+              </label>
+              <span class="field-error" id="err-terms"></span>
+            </div>
+            <div class="form-group checkbox-single">
+              <label class="checkbox-item">
+                <input type="checkbox" id="healthConfirm" name="healthConfirm"/>
+                I confirm I am in adequate physical health to participate in gym activities, or have consulted a physician. <span class="req">*</span>
+              </label>
+              <span class="field-error" id="err-healthConfirm"></span>
+            </div>
+          </fieldset>
+
+          <div class="form-submit-row">
+            <button type="button" id="clearBtn" class="btn-ghost">Clear Form</button>
+            <button type="submit" id="submitBtn" class="btn-primary">
+              <span id="submitText">Complete Registration</span>
+              <span id="submitLoader" style="display:none">Processing…</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage" style="display:none">
+          <div class="success-icon">✓</div>
+          <h3>Welcome to MOC!</h3>
+          <p id="successName"></p>
+          <p>We've received your registration. Our team will email you within 24 hours with your access details and onboarding schedule.</p>
+          <a href="index.html" class="btn-primary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">MOC <span>GYM</span></div>
+      <p class="footer-tagline">Forge Your Legend.</p>
+      <nav class="footer-nav">
+        <a href="index.html">About</a>
+        <a href="Members.html">Membership</a>
+        <a href="Experience.html">Experience</a>
+      </nav>
+     <p class="footer-copy">©2016 MOC GYM. All rights reserved. | 964 Dean St, New York, NY</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="validation.js"></script>
+</body>
+</html>
